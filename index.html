@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="titulo_pagina">Gure Ezkontza - Gorka &amp; Ainara</title>
+  <!-- Tipografías elegantes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Favicon con iniciales G & A en verde salvia -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c9082'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia, serif' font-size='22' font-weight='bold'%3EG %26amp; A%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Menú superior plegable -->
+  <nav class="menu">
+    <!-- Botón hamburguesa a la izquierda -->
+    <button type="button" class="btn-hamburguesa" id="btn-menu" aria-label="Menua ireki / Abrir menú" aria-expanded="false" aria-controls="lista-enlaces">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Frase central bilingüe -->
+    <a href="#inicio" class="frase-barra" data-i18n="frase_barra">Gorka &amp; Ainara · 2027-08-28</a>
+
+    <!-- Selector de idioma siempre visible a la derecha (EU primero, ES después) -->
+    <div class="selector-idioma" aria-label="Hizkuntza hautatu / Seleccionar idioma">
+      <button type="button" class="btn-idioma activo" data-lang="eu">EU</button>
+      <button type="button" class="btn-idioma" data-lang="es">ES</button>
+    </div>
+
+    <!-- Enlaces ocultos hasta hacer clic -->
+    <div class="menu-desplegable" id="lista-enlaces">
+      <a href="#inicio" data-i18n="nav_inicio">Hasiera</a>
+      <a href="#historia" data-i18n="nav_historia">Gu</a>
+      <a href="#programa" data-i18n="nav_programa">Egitaraua</a>
+      <a href="#ubicacion" data-i18n="nav_ubicacion">Nola iritsi</a>
+      <a href="#album" data-i18n="nav_album">Argazki albuma</a>
+      <a href="#confirmar" class="btn-nav" data-i18n="nav_confirmar">Asistentzia baieztatu</a>
+    </div>
+  </nav>
+
+  <!-- Portada principal -->
+  <header id="inicio" class="portada">
+    <div class="portada-contenido">
+      <p class="subtitulo" data-i18n="portada_sub">EZKONTZEN GARA!</p>
+      <h1>Gorka &amp; Ainara</h1>
+      <p class="fecha" data-i18n="portada_fecha">2027ko abuztuaren 28a</p>
+      <a href="#confirmar" class="boton" data-i18n="portada_btn">Asistentzia baieztatu</a>
+    </div>
+  </header>
+
+  <!-- Cuenta atrás -->
+  <section class="seccion cuenta-atras-seccion revelar-scroll">
+    <h1 data-i18n="contador_titulo">Hasi da atzerako kontaketa!</h1>
+    <p class="texto-intro" data-i18n="contador_intro">Oso gutxi falta da egun berezi hau zuekin ospatzeko.</p>
+
+    <div class="contador" id="contador">
+      <div class="caja-tiempo">
+        <span id="dias">00</span>
+        <small data-i18n="contador_dias">Egun</small>
+      </div>
+      <div class="caja-tiempo">
+        <span id="horas">00</span>
+        <small data-i18n="contador_horas">Ordu</small>
+      </div>
+      <div class="caja-tiempo">
+        <span id="minutos">00</span>
+        <small data-i18n="contador_min">Min</small>
+      </div>
+      <div class="caja-tiempo">
+        <span id="segundos">00</span>
+        <small data-i18n="contador_seg">Seg</small>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Sección Nosotros / Fotos -->
+    <section id="historia" class="seccion revelar-scroll">
+      <h2 data-i18n="historia_titulo">Gure Istorioa</h2>
+      <p class="texto-intro" data-i18n="historia_intro">
+        Hainbeste bidaia, barre eta partekatutako momenturen ondoren, iritsi da hainbeste itxaroten genuen eguna. Ilusio handia egingo liguke urrats berezi honetan gurekin egoteak.
+      </p>
+
+      <div class="galeria">
+        <figure>
+          <img src="imagenes/foto1.jpg" alt="Elkarrekin egin genuen lehen bidaia">
+          <figcaption data-i18n="foto1_pie">Elkarrekin egin genuen lehen bidaia</figcaption>
+        </figure>
+        <figure>
+          <img src="imagenes/foto4.jpeg" alt="Eskatzeko eguna">
+          <figcaption data-i18n="foto2_pie">Eskatzeko eguna</figcaption>
+        </figure>
+        <figure>
+          <img src="imagenes/foto2.jpeg" alt="Egun handia prestatzen">
+          <figcaption data-i18n="foto3_pie">Egun handia prestatzen</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sección Programa del día -->
+    <section id="programa" class="seccion fondo-suave">
+      <h2 class="revelar-scroll" data-i18n="programa_titulo">Eguneko Egitaraua</h2>
+      <div class="tarjetas">
+        <article class="tarjeta revelar-scroll">
+          <img src="Imagenes/Ceremonia.jpeg" alt="" width="50" height="50" class="icono-programa">
+          <span class="hora">12:30 h</span>
+          <h3 data-i18n="prog1_titulo">Zeremonia</h3>
+          <p data-i18n="prog1_desc">San Nikolas eliza, Iruñea. 15 minutu lehenago itxarongo zaituztegu.</p>
+        </article>
+        <article class="tarjeta revelar-scroll">
+          <img src="Imagenes/Coctel.jpeg" alt="" width="50" height="50" class="icono-programa">
+          <span class="hora">14:00 h</span>
+          <h3 data-i18n="prog2_titulo">Ongietorri koktela</h3>
+          <p data-i18n="prog2_desc">El Mirador finkako lorategietan, zuzeneko musikarekin.</p>
+        </article>
+        <article class="tarjeta revelar-scroll">
+          <img src="Imagenes/Banquete.jpeg" alt="" width="50" height="50" class="icono-programa">
+          <span class="hora">15:30 h</span>
+          <h3 data-i18n="prog3_titulo">Oturuntza</h3>
+          <p data-i18n="prog3_desc">Nafarroako ohiko bazkaria eta topa areto nagusian.</p>
+        </article>
+        <article class="tarjeta revelar-scroll">
+          <img src="Imagenes/Barra Libre.jpeg" alt="" width="50" height="50" class="icono-programa">
+          <span class="hora">18:30 h</span>
+          <h3 data-i18n="prog4_titulo">Festa eta Barra Librea</h3>
+          <p data-i18n="prog4_desc">Musika, dantza eta barra librea gorputzak eutsi arte.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección Ubicación y Mapa -->
+    <section id="ubicacion" class="seccion revelar-scroll">
+      <h2 data-i18n="ubicacion_titulo">Nola Iritsi</h2>
+      <p class="texto-intro" data-i18n="ubicacion_intro">Hotel Luze El Toro · Gipuzkoako errepidea, 5. km, 31195 Berriobeiti, Nafarroa.</p>
+      <div class="mapa-contenedor">
+        <iframe
+          src="https://www.google.com/maps?q=Hotel+Luze+El+Toro+Berrioplano+Navarra&output=embed"
+          width="100%"
+          height="380"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Sección fotos album -->
+    <section id="album" class="seccion fondo-suave revelar-scroll">
+      <h2 data-i18n="album_titulo">Egun handiko zuen argazkiak</h2>
+      <p class="texto-intro" data-i18n="album_intro">
+        Ezkontza zuen begietatik ikusi nahi dugu. Igo egunean zehar egiten dituzuen argazki eta bideo guztiak gure album partekatura, oroitzapen guztiak elkarrekin izateko.
+      </p>
+
+      <div class="album-caja">
+        <a href="AQUI_EL_ENLACE_DE_GOOGLE_FOTOS_O_DRIVE" target="_blank" class="boton" data-i18n="album_btn">
+          Argazkiak albumera igo
+        </a>
+      </div>
+    </section>
+
+    <!-- Sección Formulario RSVP -->
+    <section id="confirmar" class="seccion fondo-suave revelar-scroll">
+      <h2 data-i18n="rsvp_titulo">Baieztatu Zure Asistentzia</h2>
+      <p class="texto-intro" data-i18n="rsvp_intro">Mesedez, bete galdetegia maiatzaren 1a baino lehen, dena antolatzen laguntzeko.</p>
+
+      <form id="formulario-rsvp" class="formulario-boda" method="post">
+        <div class="campo">
+          <label for="nombre" data-i18n="lbl_nombre">Izen-abizenak *</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="email" data-i18n="lbl_email">Posta elektronikoa *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="campo">
+            <label for="telefono" data-i18n="lbl_telefono">Telefonoa *</label>
+            <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{9}">
+          </div>
+        </div>
+
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="asistencia" data-i18n="lbl_asistencia">Gurekin etorriko zara? *</label>
+            <select id="asistencia" name="asistencia" required>
+              <option value="si" data-i18n="opt_si">Bai, han egongo naiz!</option>
+              <option value="solo_fiesta" data-i18n="opt_fiesta">Bai, kafera eta barra librera bakarrik</option>
+              <option value="no" data-i18n="opt_no">Sentitzen dut, ezingo dut joan</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="acompanantes" data-i18n="lbl_acompanantes">Pertsona kopurua guztira *</label>
+            <input type="number" id="acompanantes" name="acompanantes" min="1" max="8" value="1" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nombres_acompanantes" data-i18n="lbl_nombres_acomp">Zure laguntzaileen izen-abizenak (lagunduta bazatoz)</label>
+          <input type="text" id="nombres_acompanantes" name="nombres_acompanantes">
+        </div>
+
+        <div class="campo">
+          <label for="autobus" data-i18n="lbl_autobus">Autobus zerbitzua behar duzu?</label>
+          <select id="autobus" name="autobus">
+            <option value="no" data-i18n="opt_bus_no">Ez, nire autoan joango naiz</option>
+            <option value="ida_vuelta" data-i18n="opt_bus_iyv">Bai, joan eta etorri</option>
+            <option value="solo_vuelta" data-i18n="opt_bus_v">Itzulera bakarrik</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="alergias" data-i18n="lbl_alergias">Alergiak, intolerantziak edo menu berezia</label>
+          <textarea id="alergias" name="alergias" rows="3"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="cancion" data-i18n="lbl_cancion">Zein abesti ezin da faltatu festan?</label>
+          <input type="text" id="cancion" name="cancion">
+        </div>
+
+        <button type="submit" class="boton boton-enviar" data-i18n="btn_enviar">Baieztapena bidali</button>
+        <div id="rsvp-estado" class="rsvp-estado" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p data-i18n="pie_texto">Maitasun handiz, <strong>Gorka &amp; Ainara</strong> · 2027</p>
+  </footer>
+
+  <!-- 1. Control del menú desplegable -->
+  <script>
+    const btnMenu = document.getElementById("btn-menu");
+    const listaEnlaces = document.getElementById("lista-enlaces");
+
+    btnMenu.addEventListener("click", () => {
+      const estaAbierto = listaEnlaces.classList.toggle("abierto");
+      btnMenu.classList.toggle("abierto", estaAbierto);
+      btnMenu.setAttribute("aria-expanded", estaAbierto ? "true" : "false");
+    });
+
+    listaEnlaces.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        listaEnlaces.classList.remove("abierto");
+        btnMenu.classList.remove("abierto");
+        btnMenu.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", (evento) => {
+      if (!evento.target.closest(".menu")) {
+        listaEnlaces.classList.remove("abierto");
+        btnMenu.classList.remove("abierto");
+        btnMenu.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+
+  <!-- 2. Diccionario Bilingüe EU / ES (predomina el euskera) -->
+  <script>
+    const traducciones = {
+      eu: {
+        titulo_pagina: "Gure Ezkontza - Gorka & Ainara",
+        frase_barra: "Elkarrekin ospatuko dugu",
+        nav_inicio: "Hasiera",
+        nav_historia: "Gu",
+        nav_programa: "Egitaraua",
+        nav_ubicacion: "Nola iritsi",
+        nav_album: "Argazki albuma",
+        nav_confirmar: "Asistentzia baieztatu",
+        portada_sub: "EZKONTZEN GARA!",
+        portada_fecha: "2027ko abuztuaren 28a",
+        portada_btn: "Asistentzia baieztatu",
+        contador_titulo: "Hasi da atzerako kontaketa!",
+        contador_intro: "Oso gutxi falta da egun berezi hau zuekin ospatzeko.",
+        contador_dias: "Egun",
+        contador_horas: "Ordu",
+        contador_min: "Min",
+        contador_seg: "Seg",
+        contador_hoy: "Gaur da egun handia!",
+        historia_titulo: "Gure Istorioa",
+        historia_intro: "Hainbeste bidaia, barre eta partekatutako momenturen ondoren, iritsi da hainbeste itxaroten genuen eguna. Ilusio handia egingo liguke urrats berezi honetan gurekin egoteak.",
+        foto1_pie: "Elkarrekin egin genuen lehen bidaia",
+        foto2_pie: "Eskatzeko eguna",
+        foto3_pie: "Egun handia prestatzen",
+        programa_titulo: "Eguneko Egitaraua",
+        prog1_titulo: "Zeremonia",
+        prog1_desc: "San Nikolas eliza, Iruñea. 15 minutu lehenago itxarongo zaituztegu.",
+        prog2_titulo: "Ongietorri koktela",
+        prog2_desc: "El Mirador finkako lorategietan, zuzeneko musikarekin.",
+        prog3_titulo: "Oturuntza",
+        prog3_desc: "Nafarroako ohiko bazkaria eta topa areto nagusian.",
+        prog4_titulo: "Festa eta Barra Librea",
+        prog4_desc: "Musika, dantza eta barra librea gorputzak eutsi arte.",
+        ubicacion_titulo: "Nola Iritsi",
+        ubicacion_intro: "Hotel Luze El Toro · Gipuzkoako errepidea, 5. km, 31195 Berriobeiti, Nafarroa.",
+        album_titulo: "Egun handiko zuen argazkiak",
+        album_intro: "Ezkontza zuen begietatik ikusi nahi dugu. Igo egunean zehar egiten dituzuen argazki eta bideo guztiak gure album partekatura, oroitzapen guztiak elkarrekin izateko.",
+        album_btn: "Argazkiak albumera igo",
+        rsvp_titulo: "Baieztatu Zure Asistentzia",
+        rsvp_intro: "Mesedez, bete galdetegia maiatzaren 1a baino lehen, dena antolatzen laguntzeko.",
+        lbl_nombre: "Izen-abizenak *",
+        lbl_email: "Posta elektronikoa *",
+        lbl_telefono: "Telefonoa *",
+        lbl_asistencia: "Gurekin etorriko zara? *",
+        opt_si: "Bai, han egongo naiz!",
+        opt_fiesta: "Bai, kafera eta barra librera bakarrik",
+        opt_no: "Sentitzen dut, ezingo dut joan",
+        lbl_acompanantes: "Pertsona kopurua guztira *",
+        lbl_nombres_acomp: "Zure laguntzaileen izen-abizenak (lagunduta bazatoz)",
+        lbl_autobus: "Autobus zerbitzua behar duzu?",
+        opt_bus_no: "Ez, nire autoan joango naiz",
+        opt_bus_iyv: "Bai, joan eta etorri",
+        opt_bus_v: "Itzulera bakarrik",
+        lbl_alergias: "Alergiak, intolerantziak edo menu berezia",
+        lbl_cancion: "Zein abesti ezin da faltatu festan?",
+        btn_enviar: "Baieztapena bidali",
+        rsvp_enviando: "Baieztapena bidaltzen...",
+        rsvp_exito: "Eskerrik asko! Zure asistentzia-baieztapena ondo gorde da.",
+        rsvp_error: "Errore bat gertatu da bidaltzean. Saiatu berriro minutu batzuk barru.",
+        pie_texto: "Maitasun handiz, <strong>Gorka &amp; Ainara</strong> · 2027"
+      },
+      es: {
+        titulo_pagina: "Nuestra Boda - Gorka & Ainara",
+        frase_barra: "Lo celebramos juntos",
+        nav_inicio: "Inicio",
+        nav_historia: "Nosotros",
+        nav_programa: "Programa",
+        nav_ubicacion: "Cómo llegar",
+        nav_album: "Álbum colaborativo",
+        nav_confirmar: "Confirmar asistencia",
+        portada_sub: "¡NOS CASAMOS!",
+        portada_fecha: "28 de Agosto de 2027",
+        portada_btn: "Confirmar asistencia",
+        contador_titulo: "¡Empieza la cuenta atrás!",
+        contador_intro: "Falta muy poco para celebrar este día tan especial con vosotros.",
+        contador_dias: "Días",
+        contador_horas: "Horas",
+        contador_min: "Min",
+        contador_seg: "Seg",
+        contador_hoy: "¡Hoy es el gran día!",
+        historia_titulo: "Nuestra Historia",
+        historia_intro: "Después de tantos viajes, risas y momentos compartidos, ha llegado el día que tanto esperábamos. Nos haría muchísima ilusión que nos acompañarais en este paso tan especial.",
+        foto1_pie: "Nuestro primer viaje juntos",
+        foto2_pie: "El día de la pedida",
+        foto3_pie: "Preparando el gran día",
+        programa_titulo: "Programa del Día",
+        prog1_titulo: "Ceremonia",
+        prog1_desc: "Iglesia de San Nicolás, Pamplona. Os esperamos 15 minutos antes.",
+        prog2_titulo: "Cóctel de bienvenida",
+        prog2_desc: "Jardines de la Finca El Mirador, con música en directo.",
+        prog3_titulo: "Banquete",
+        prog3_desc: "Comida tradicional navarra y brindis en el salón principal.",
+        prog4_titulo: "Fiesta y Barra Libre",
+        prog4_desc: "Música, baile y barra libre hasta que el cuerpo aguante.",
+        ubicacion_titulo: "Cómo Llegar",
+        ubicacion_intro: "Hotel Luze El Toro · Carretera de Guipúzcoa, km 5, 31195 Berrioplano, Navarra.",
+        album_titulo: "Vuestras fotos del gran día",
+        album_intro: "Queremos ver la boda a través de vuestros ojos. Subid todas las fotos y vídeos que hagáis durante el día a nuestro álbum compartido para tener todos los recuerdos juntos.",
+        album_btn: "Subir fotos al álbum",
+        rsvp_titulo: "Confirma tu Asistencia",
+        rsvp_intro: "Por favor, rellena el formulario antes del 1 de Mayo para ayudarnos a organizarlo todo.",
+        lbl_nombre: "Nombre y Apellidos *",
+        lbl_email: "Correo electrónico *",
+        lbl_telefono: "Teléfono *",
+        lbl_asistencia: "¿Nos acompañarás? *",
+        opt_si: "¡Sí, allí estaré!",
+        opt_fiesta: "Sí, solo al café y barra libre",
+        opt_no: "Lo siento, no podré asistir",
+        lbl_acompanantes: "Número total de personas *",
+        lbl_nombres_acomp: "Nombres y apellidos de tus acompañantes (si vienes acompañado/a)",
+        lbl_autobus: "¿Necesitas servicio de autobús?",
+        opt_bus_no: "No, iré en coche propio",
+        opt_bus_iyv: "Sí, ida y vuelta",
+        opt_bus_v: "Solo vuelta",
+        lbl_alergias: "Alergias, intolerancias o menú especial",
+        lbl_cancion: "¿Qué canción no puede faltar en la fiesta?",
+        btn_enviar: "Enviar confirmación",
+        rsvp_enviando: "Enviando confirmación...",
+        rsvp_exito: "¡Gracias! Tu confirmación de asistencia se ha guardado correctamente.",
+        rsvp_error: "Ha ocurrido un error al enviar. Inténtalo de nuevo en unos minutos.",
+        pie_texto: "Con mucho cariño, <strong>Gorka &amp; Ainara</strong> · 2027"
+      }
+    };
+
+    let idiomaActual = localStorage.getItem("idiomaBoda_eu_default") || "eu";
+
+    function aplicarIdioma(lang) {
+      idiomaActual = lang;
+      localStorage.setItem("idiomaBoda_eu_default", lang);
+      document.documentElement.lang = lang;
+      document.title = traducciones[lang].titulo_pagina;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const clave = el.getAttribute("data-i18n");
+        if (traducciones[lang][clave]) {
+          el.innerHTML = traducciones[lang][clave];
+        }
+      });
+
+      document.querySelectorAll(".btn-idioma").forEach((btn) => {
+        btn.classList.toggle("activo", btn.getAttribute("data-lang") === lang);
+      });
+    }
+
+    document.querySelectorAll(".btn-idioma").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        aplicarIdioma(btn.getAttribute("data-lang"));
+      });
+    });
+
+    aplicarIdioma(idiomaActual);
+  </script>
+
+  <!-- 3. Cuenta atrás -->
+  <script>
+    const fechaBoda = new Date("2027-08-28T12:30:00").getTime();
+
+    const intervalo = setInterval(function() {
+      const ahora = new Date().getTime();
+      const distancia = fechaBoda - ahora;
+
+      if (distancia < 0) {
+        clearInterval(intervalo);
+        document.getElementById("contador").innerHTML = "<h3>" + traducciones[idiomaActual].contador_hoy + "</h3>";
+        return;
+      }
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      document.getElementById("dias").innerText = dias < 10 ? "0" + dias : dias;
+      document.getElementById("horas").innerText = horas < 10 ? "0" + horas : horas;
+      document.getElementById("minutos").innerText = minutos < 10 ? "0" + minutos : minutos;
+      document.getElementById("segundos").innerText = segundos < 10 ? "0" + segundos : segundos;
+    }, 1000);
+  </script>
+
+  <!-- 4. Animación suave al hacer scroll -->
+  <script>
+    const elementosRevelar = document.querySelectorAll(".revelar-scroll");
+
+    const observadorScroll = new IntersectionObserver((entradas, obs) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          obs.unobserve(entrada.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    elementosRevelar.forEach((el) => observadorScroll.observe(el));
+  </script>
+
+  <!-- 5. Envío del formulario RSVP a Google Sheets -->
+  <script>
+    const SCRIPT_RSVP_URL = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
+    const formRsvp = document.getElementById("formulario-rsvp");
+    const estadoRsvp = document.getElementById("rsvp-estado");
+
+    formRsvp.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!formRsvp.checkValidity()) {
+        formRsvp.reportValidity();
+        return;
+      }
+
+      const btnEnviar = formRsvp.querySelector('button[type="submit"]');
+      const textoBotonOriginal = traducciones[idiomaActual].btn_enviar;
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = traducciones[idiomaActual].rsvp_enviando;
+      estadoRsvp.textContent = "";
+      estadoRsvp.className = "rsvp-estado";
+
+      const formData = new FormData(formRsvp);
+      formData.append("idioma", idiomaActual);
+
+      try {
+        await fetch(SCRIPT_RSVP_URL, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors"
+        });
+
+        estadoRsvp.textContent = traducciones[idiomaActual].rsvp_exito;
+        estadoRsvp.classList.add("exito");
+        formRsvp.reset();
+      } catch (error) {
+        console.error("Error al enviar RSVP:", error);
+        estadoRsvp.textContent = traducciones[idiomaActual].rsvp_error;
+        estadoRsvp.classList.add("error");
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = textoBotonOriginal;
+      }
+    });
+  </script>
+</body>
+</html>
