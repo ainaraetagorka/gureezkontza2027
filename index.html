@@ -161,12 +161,16 @@
       </div>
     </section>
 
-    <!-- Sección Formulario RSVP -->
+    <!-- Sección Formulario RSVP individual -->
     <section id="confirmar" class="seccion fondo-suave revelar-scroll">
       <h2 data-i18n="rsvp_titulo">Baieztatu Zure Asistentzia</h2>
       <p class="texto-intro" data-i18n="rsvp_intro">Mesedez, bete galdetegia maiatzaren 1a baino lehen, dena antolatzen laguntzeko.</p>
 
-      <form id="formulario-rsvp" class="formulario-boda" method="post">
+      <form class="formulario-boda" id="formulario-rsvp" action="#" method="post">
+        <p class="nota-individual" data-i18n="nota_individual">
+          Mesedez, gonbidatu bakoitzak bere inprimakia bete dezala.
+        </p>
+
         <div class="campo">
           <label for="nombre" data-i18n="lbl_nombre">Izen-abizenak *</label>
           <input type="text" id="nombre" name="nombre" required>
@@ -193,23 +197,13 @@
             </select>
           </div>
           <div class="campo">
-            <label for="acompanantes" data-i18n="lbl_acompanantes">Pertsona kopurua guztira *</label>
-            <input type="number" id="acompanantes" name="acompanantes" min="1" max="8" value="1" required>
+            <label for="autobus" data-i18n="lbl_autobus">Autobus zerbitzua behar duzu?</label>
+            <select id="autobus" name="autobus">
+              <option value="no" data-i18n="opt_bus_no">Ez, nire autoan joango naiz</option>
+              <option value="ida_vuelta" data-i18n="opt_bus_iyv">Bai, joan eta etorri</option>
+              <option value="solo_vuelta" data-i18n="opt_bus_v">Itzulera bakarrik</option>
+            </select>
           </div>
-        </div>
-
-        <div class="campo">
-          <label for="nombres_acompanantes" data-i18n="lbl_nombres_acomp">Zure laguntzaileen izen-abizenak (lagunduta bazatoz)</label>
-          <input type="text" id="nombres_acompanantes" name="nombres_acompanantes">
-        </div>
-
-        <div class="campo">
-          <label for="autobus" data-i18n="lbl_autobus">Autobus zerbitzua behar duzu?</label>
-          <select id="autobus" name="autobus">
-            <option value="no" data-i18n="opt_bus_no">Ez, nire autoan joango naiz</option>
-            <option value="ida_vuelta" data-i18n="opt_bus_iyv">Bai, joan eta etorri</option>
-            <option value="solo_vuelta" data-i18n="opt_bus_v">Itzulera bakarrik</option>
-          </select>
         </div>
 
         <div class="campo">
@@ -222,8 +216,8 @@
           <input type="text" id="cancion" name="cancion">
         </div>
 
-        <button type="submit" class="boton boton-enviar" data-i18n="btn_enviar">Baieztapena bidali</button>
-        <div id="rsvp-estado" class="rsvp-estado" role="status" aria-live="polite"></div>
+        <button type="submit" class="boton boton-enviar" id="btn-enviar-rsvp" data-i18n="btn_enviar">Baieztapena bidali</button>
+        <p id="rsvp-estado" class="rsvp-estado" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -303,6 +297,7 @@
         album_btn: "Argazkiak albumera igo",
         rsvp_titulo: "Baieztatu Zure Asistentzia",
         rsvp_intro: "Mesedez, bete galdetegia maiatzaren 1a baino lehen, dena antolatzen laguntzeko.",
+        nota_individual: "Mesedez, gonbidatu bakoitzak bere inprimakia bete dezala.",
         lbl_nombre: "Izen-abizenak *",
         lbl_email: "Posta elektronikoa *",
         lbl_telefono: "Telefonoa *",
@@ -310,8 +305,6 @@
         opt_si: "Bai, han egongo naiz!",
         opt_fiesta: "Bai, kafera eta barra librera bakarrik",
         opt_no: "Sentitzen dut, ezingo dut joan",
-        lbl_acompanantes: "Pertsona kopurua guztira *",
-        lbl_nombres_acomp: "Zure laguntzaileen izen-abizenak (lagunduta bazatoz)",
         lbl_autobus: "Autobus zerbitzua behar duzu?",
         opt_bus_no: "Ez, nire autoan joango naiz",
         opt_bus_iyv: "Bai, joan eta etorri",
@@ -319,9 +312,11 @@
         lbl_alergias: "Alergiak, intolerantziak edo menu berezia",
         lbl_cancion: "Zein abesti ezin da faltatu festan?",
         btn_enviar: "Baieztapena bidali",
-        rsvp_enviando: "Baieztapena bidaltzen...",
-        rsvp_exito: "Eskerrik asko! Zure asistentzia-baieztapena ondo gorde da.",
-        rsvp_error: "Errore bat gertatu da bidaltzean. Saiatu berriro minutu batzuk barru.",
+        rsvp_enviando: "Bidaltzen...",
+        rsvp_exito: "Eskerrik asko! Zure baieztapena behar bezala gorde da.",
+        rsvp_error: "Errorea gertatu da bidaltzean. Saiatu berriro mesedez.",
+        rsvp_sin_url: "Formularioa prestatuta dago, baina oraindik ez da Apps Script-eko URLa jarri.",
+        rsvp_tel_error: "Mesedez, sartu 9 zifrako telefono zenbaki baliodun bat.",
         pie_texto: "Maitasun handiz, <strong>Gorka &amp; Ainara</strong> · 2027"
       },
       es: {
@@ -364,6 +359,7 @@
         album_btn: "Subir fotos al álbum",
         rsvp_titulo: "Confirma tu Asistencia",
         rsvp_intro: "Por favor, rellena el formulario antes del 1 de Mayo para ayudarnos a organizarlo todo.",
+        nota_individual: "Por favor, que cada invitado/a rellene su propio formulario.",
         lbl_nombre: "Nombre y Apellidos *",
         lbl_email: "Correo electrónico *",
         lbl_telefono: "Teléfono *",
@@ -371,8 +367,6 @@
         opt_si: "¡Sí, allí estaré!",
         opt_fiesta: "Sí, solo al café y barra libre",
         opt_no: "Lo siento, no podré asistir",
-        lbl_acompanantes: "Número total de personas *",
-        lbl_nombres_acomp: "Nombres y apellidos de tus acompañantes (si vienes acompañado/a)",
         lbl_autobus: "¿Necesitas servicio de autobús?",
         opt_bus_no: "No, iré en coche propio",
         opt_bus_iyv: "Sí, ida y vuelta",
@@ -380,9 +374,11 @@
         lbl_alergias: "Alergias, intolerancias o menú especial",
         lbl_cancion: "¿Qué canción no puede faltar en la fiesta?",
         btn_enviar: "Enviar confirmación",
-        rsvp_enviando: "Enviando confirmación...",
-        rsvp_exito: "¡Gracias! Tu confirmación de asistencia se ha guardado correctamente.",
-        rsvp_error: "Ha ocurrido un error al enviar. Inténtalo de nuevo en unos minutos.",
+        rsvp_enviando: "Enviando...",
+        rsvp_exito: "¡Gracias! Tu confirmación se ha guardado correctamente.",
+        rsvp_error: "Ha ocurrido un error al enviar. Inténtalo de nuevo, por favor.",
+        rsvp_sin_url: "El formulario está listo, pero aún no se ha configurado la URL de Apps Script.",
+        rsvp_tel_error: "Por favor, introduce un número de teléfono válido de 9 dígitos.",
         pie_texto: "Con mucho cariño, <strong>Gorka &amp; Ainara</strong> · 2027"
       }
     };
@@ -460,50 +456,73 @@
     elementosRevelar.forEach((el) => observadorScroll.observe(el));
   </script>
 
-  <!-- 5. Envío del formulario RSVP a Google Sheets -->
+  <!-- 5. Envío del formulario RSVP individual a Google Apps Script -->
   <script>
     const SCRIPT_RSVP_URL = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
     const formRsvp = document.getElementById("formulario-rsvp");
-    const estadoRsvp = document.getElementById("rsvp-estado");
+    const btnEnviarRsvp = document.getElementById("btn-enviar-rsvp");
+    const rsvpEstado = document.getElementById("rsvp-estado");
 
-    formRsvp.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    if (formRsvp) {
+      formRsvp.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        const t = traducciones[idiomaActual] || traducciones.eu;
 
-      if (!formRsvp.checkValidity()) {
-        formRsvp.reportValidity();
-        return;
-      }
+        const inputTelefono = document.getElementById("telefono");
+        const telefonoLimpio = inputTelefono.value.replace(/\D/g, "");
+        if (telefonoLimpio.length !== 9) {
+          rsvpEstado.textContent = t.rsvp_tel_error;
+          rsvpEstado.className = "rsvp-estado error";
+          inputTelefono.focus();
+          return;
+        }
 
-      const btnEnviar = formRsvp.querySelector('button[type="submit"]');
-      const textoBotonOriginal = traducciones[idiomaActual].btn_enviar;
+        if (!SCRIPT_RSVP_URL || SCRIPT_RSVP_URL === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") {
+          rsvpEstado.textContent = t.rsvp_sin_url;
+          rsvpEstado.className = "rsvp-estado error";
+          return;
+        }
 
-      btnEnviar.disabled = true;
-      btnEnviar.textContent = traducciones[idiomaActual].rsvp_enviando;
-      estadoRsvp.textContent = "";
-      estadoRsvp.className = "rsvp-estado";
+        const cuerpoForm = new URLSearchParams();
+        cuerpoForm.append("idioma", idiomaActual.toUpperCase());
+        cuerpoForm.append("nombre", document.getElementById("nombre").value.trim());
+        cuerpoForm.append("email", document.getElementById("email").value.trim());
+        cuerpoForm.append("telefono", telefonoLimpio);
+        cuerpoForm.append("asistencia", document.getElementById("asistencia").value);
+        cuerpoForm.append("autobus", document.getElementById("autobus").value);
+        cuerpoForm.append("alergias", document.getElementById("alergias").value.trim());
+        cuerpoForm.append("cancion", document.getElementById("cancion").value.trim());
 
-      const formData = new FormData(formRsvp);
-      formData.append("idioma", idiomaActual);
+        btnEnviarRsvp.disabled = true;
+        btnEnviarRsvp.textContent = t.rsvp_enviando;
+        rsvpEstado.className = "rsvp-estado";
+        rsvpEstado.textContent = "";
 
-      try {
-        await fetch(SCRIPT_RSVP_URL, {
-          method: "POST",
-          body: formData,
-          mode: "no-cors"
-        });
+        try {
+          const respuesta = await fetch(SCRIPT_RSVP_URL, {
+            method: "POST",
+            body: cuerpoForm
+          });
 
-        estadoRsvp.textContent = traducciones[idiomaActual].rsvp_exito;
-        estadoRsvp.classList.add("exito");
-        formRsvp.reset();
-      } catch (error) {
-        console.error("Error al enviar RSVP:", error);
-        estadoRsvp.textContent = traducciones[idiomaActual].rsvp_error;
-        estadoRsvp.classList.add("error");
-      } finally {
-        btnEnviar.disabled = false;
-        btnEnviar.textContent = textoBotonOriginal;
-      }
-    });
+          const resultado = await respuesta.json();
+
+          if (resultado.status === "ok") {
+            rsvpEstado.textContent = t.rsvp_exito;
+            rsvpEstado.className = "rsvp-estado exito";
+            formRsvp.reset();
+            aplicarIdioma(idiomaActual);
+          } else {
+            throw new Error(resultado.message || "Error al guardar");
+          }
+        } catch (err) {
+          rsvpEstado.textContent = t.rsvp_error;
+          rsvpEstado.className = "rsvp-estado error";
+        } finally {
+          btnEnviarRsvp.disabled = false;
+          btnEnviarRsvp.textContent = t.btn_enviar;
+        }
+      });
+    }
   </script>
 </body>
 </html>
