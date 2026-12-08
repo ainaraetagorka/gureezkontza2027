@@ -1,14 +1,32 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
-*/
-/* 
-    Created on : 19 nov 2026, 17:45:57
-    Author     : gorkamartin
-*/
+/* ==========================================================================
+   Ainara & Gorka — 2027 | Paleta verde salvia y crema
+   ========================================================================== */
 
-/* Estilos generales */
-*, *::before, *::after {
+:root {
+  --crema: #f8f6f2;
+  --crema-suave: #f1ede6;
+  --blanco: #ffffff;
+  --salvia: #7c9082;
+  --salvia-oscuro: #5f7265;
+  --salvia-claro: #eef2ef;
+  --texto: #2c3530;
+  --texto-suave: #5d6862;
+  --borde: #e2ddd3;
+  --error: #9e3b3b;
+  --exito: #3f6b4e;
+
+  --fuente-serif: 'Cormorant Garamond', Georgia, serif;
+  --fuente-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radio: 10px;
+  --sombra: 0 10px 30px rgba(44, 53, 48, 0.06);
+  --transicion: 0.25s ease;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -16,314 +34,428 @@ Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this t
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
-  color: #3a3a3a;
-  background-color: #ffffff;
-  line-height: 1.6;
+  font-family: var(--fuente-sans);
+  background-color: var(--crema);
+  color: var(--texto);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
-  color: #2c3e35;
+img {
+  max-width: 100%;
+  display: block;
 }
 
-/* Barra de navegación plegable */
-.menu {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Contenedores */
+.contenedor {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contenedor.estua {
+  max-width: 680px;
+}
+
+/* ==========================================================================
+   1. Cabecera y navegación
+   ========================================================================== */
+.cabecera {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-bottom: 1px solid #eae6df;
-  padding: 12px 20px;
+  background-color: rgba(248, 246, 242, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera-interior {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  height: 72px;
 }
 
-/* Botón hamburguesa (tres rayas) */
-.btn-hamburguesa {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  padding: 6px;
-  z-index: 102;
-}
-
-.btn-hamburguesa span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: #2c3e35;
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.2s ease;
-}
-
-.btn-hamburguesa:hover span {
-  background-color: #7c9082;
-}
-
-/* Animación a "X" cuando el menú está abierto */
-.btn-hamburguesa.abierto span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.btn-hamburguesa.abierto span:nth-child(2) {
-  opacity: 0;
-}
-
-.btn-hamburguesa.abierto span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Frase central en la barra de navegación */
-.frase-barra {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.3rem;
+.marca {
+  font-family: var(--fuente-serif);
+  font-size: 1.75rem;
   font-weight: 600;
-  color: #2c3e35;
-  text-decoration: none;
-  text-align: center;
-  margin: 0 auto; /* Centra la frase en el hueco disponible */
-  padding: 0 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transform: translateX(20px);
-  transition: color 0.2s ease;
+  letter-spacing: 0.06em;
+  color: var(--texto);
 }
 
-.frase-barra:hover {
-  color: #7c9082;
-}
-
-/* Panel desplegable cerrado por defecto */
-.menu-desplegable {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.98);
-  border-bottom: 1px solid transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 20px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-  transition: max-height 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
-}
-
-.menu-desplegable.abierto {
-  max-height: 450px;
-  padding: 24px 20px;
-  border-bottom-color: #eae6df;
-}
-
-.menu-desplegable a {
-  text-decoration: none;
-  color: #3a3a3a;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-
-.menu-desplegable a:hover {
-  color: #7c9082;
-}
-
-.menu-desplegable .btn-nav {
-  background-color: #7c9082;
-  color: #ffffff;
-  padding: 8px 18px;
-  border-radius: 20px;
-}
-
-.menu-desplegable .btn-nav:hover {
-  background-color: #637568;
-  color: #ffffff;
-}
-
-/* Portada */
-.portada {
-  min-height: 85vh;
-  background: linear-gradient(rgba(30, 40, 35, 0.45), rgba(30, 40, 35, 0.45)),
-              url('https://cdn.pixabay.com/photo/2016/11/21/16/08/couple-1846170_1280.jpg') center/cover no-repeat;
+.navegacion {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #ffffff;
-  padding: 40px 20px;
+  gap: 28px;
 }
 
-.portada-contenido .subtitulo {
-  letter-spacing: 4px;
-  font-size: 0.95rem;
-  margin-bottom: 10px;
-}
-
-.portada-contenido h1 {
-  font-size: 4.2rem;
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-
-.portada-contenido .fecha {
-  font-size: 1.2rem;
-  font-weight: 300;
-  margin-bottom: 30px;
-}
-
-/* Botones */
-.boton {
-  display: inline-block;
-  background-color: #7c9082;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 14px 30px;
-  border-radius: 30px;
-  font-size: 0.95rem;
-  letter-spacing: 1px;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.25s;
-}
-
-.boton:hover {
-  background-color: #637568;
-}
-
-/* Secciones */
-.seccion {
-  padding: 80px 20px;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.fondo-suave {
-  max-width: 100%;
-  background-color: #f8f6f2;
-}
-
-.seccion h2 {
-  font-size: 2.6rem;
-  margin-bottom: 16px;
-}
-
-.texto-intro {
-  max-width: 680px;
-  margin: 0 auto 45px auto;
-  color: #666666;
-  font-size: 1.05rem;
-}
-
-/* Galería de fotos */
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+.nav-lista {
+  list-style: none;
+  display: flex;
+  align-items: center;
   gap: 24px;
 }
 
-.galeria figure {
-  background: #ffffff;
-  padding: 12px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-}
-
-.galeria img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-}
-
-.galeria figcaption {
-  margin-top: 12px;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.2rem;
-  color: #555555;
-}
-
-/* Tarjetas del programa */
-.tarjetas {
-  max-width: 1000px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 20px;
-}
-
-.tarjeta {
-  background: #ffffff;
-  padding: 30px 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-}
-
-.tarjeta .hora {
-  display: inline-block;
-  background-color: #eef2ef;
-  color: #556b5d;
-  font-weight: 600;
-  padding: 5px 14px;
-  border-radius: 20px;
+.nav-lista a {
   font-size: 0.9rem;
-  margin-bottom: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+  transition: color var(--transicion);
 }
 
-.tarjeta h3 {
-  font-size: 1.6rem;
+.nav-lista a:hover {
+  color: var(--salvia-oscuro);
+}
+
+/* Selector de idioma EU / ES */
+.selector-idioma {
+  display: inline-flex;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 2px;
+  background-color: var(--blanco);
+}
+
+.idioma-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  color: var(--texto-suave);
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.idioma-btn.aktibo {
+  background-color: var(--salvia);
+  color: var(--blanco);
+}
+
+/* Botón hamburguesa móvil */
+.menu-hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-hamburguesa span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--texto);
+  transition: transform var(--transicion), opacity var(--transicion);
+}
+
+/* ==========================================================================
+   2. Portada / Hero
+   ========================================================================== */
+.portada {
+  position: relative;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 72px 0;
+}
+
+.portada-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.portada-fondo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portada-geruza {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 246, 242, 0.78),
+    rgba(248, 246, 242, 0.88)
+  );
+}
+
+.portada-edukia {
+  position: relative;
+  z-index: 1;
+}
+
+.portada-gaineko {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--salvia-oscuro);
+  margin-bottom: 14px;
+}
+
+.portada-izenak {
+  font-family: var(--fuente-serif);
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--texto);
+  margin-bottom: 16px;
+}
+
+.portada-izenak .amp {
+  font-style: italic;
+  color: var(--salvia-oscuro);
+  margin: 0 6px;
+}
+
+.portada-data {
+  font-size: 1.05rem;
+  color: var(--texto-suave);
+  margin-bottom: 36px;
+}
+
+/* Cuenta atrás */
+.atzerako-kontua {
+  display: inline-flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 38px;
+}
+
+.denbora-bloke {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 14px 18px;
+  min-width: 82px;
+  box-shadow: var(--sombra);
+}
+
+.denbora-bloke span {
+  display: block;
+  font-family: var(--fuente-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--salvia-oscuro);
+}
+
+.denbora-bloke small {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-suave);
+}
+
+/* Botones */
+.botoia,
+.boton {
+  display: inline-block;
+  background-color: var(--salvia);
+  color: var(--blanco);
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.botoia:hover,
+.boton:hover {
+  background-color: var(--salvia-oscuro);
+  transform: translateY(-1px);
+}
+
+.botoia:disabled,
+.boton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================================================
+   3. Secciones generales y tarjetas
+   ========================================================================== */
+.sekzioa {
+  padding: 88px 0;
+}
+
+.sekzio-alternatiboa {
+  background-color: var(--crema-suave);
+}
+
+.goiburua-zentratua {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 48px;
+}
+
+.sekzio-etiketa {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--salvia-oscuro);
+  margin-bottom: 10px;
+}
+
+.sekzio-titulua {
+  font-family: var(--fuente-serif);
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--texto);
+  margin-bottom: 16px;
+}
+
+.sekzio-testua {
+  font-size: 1.02rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* Programa */
+.egitarau-sare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.egitarau-txartela {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+.ordua {
+  display: inline-block;
+  font-family: var(--fuente-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--salvia-oscuro);
+  margin-bottom: 10px;
+}
+
+.egitarau-txartela h3 {
+  font-family: var(--fuente-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.egitarau-txartela p {
+  font-size: 0.94rem;
+  color: var(--texto-suave);
+}
+
+/* Ubicación e información */
+.kokapena-sare,
+.info-sare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.kokapena-txartela,
+.info-bloke {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 32px 28px;
+  box-shadow: var(--sombra);
+}
+
+.kokapena-txartela h3,
+.info-bloke h3 {
+  font-family: var(--fuente-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.lekua-izena {
+  font-weight: 600;
+  color: var(--salvia-oscuro);
   margin-bottom: 8px;
 }
 
-.tarjeta p {
-  font-size: 0.92rem;
-  color: #666666;
+.kokapena-txartela p,
+.info-bloke p {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  margin-bottom: 12px;
 }
 
-/* Mapa */
-.mapa-contenedor {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+.esteka-txikia {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--salvia-oscuro);
 }
 
-.mapa-contenedor iframe {
-  border: 0;
-  display: block;
+.esteka-txikia:hover {
+  text-decoration: underline;
 }
 
-/* Álbum colaborativo */
-.album-caja {
-  margin-top: 10px;
-}
-
-/* Formulario RSVP */
+/* ==========================================================================
+   4. Formulario RSVP individual
+   ========================================================================== */
 .formulario-boda {
-  max-width: 650px;
-  margin: 0 auto;
-  background: #ffffff;
-  padding: 35px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  text-align: left;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 36px 32px;
+  box-shadow: var(--sombra);
+}
+
+.nota-individual {
+  background-color: var(--salvia-claro);
+  color: var(--texto);
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  text-align: center;
 }
 
 .campo {
@@ -332,221 +464,119 @@ h1, h2, h3 {
 
 .campo-doble {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
 }
 
 .campo label {
   display: block;
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 6px;
-  color: #2c3e35;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 7px;
+  color: var(--texto);
 }
 
 .campo input,
 .campo select,
 .campo textarea {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #d8d3c8;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
   border-radius: 8px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.95rem;
-  color: #333333;
+  background-color: var(--crema);
+  transition: border-color var(--transicion), background-color var(--transicion);
 }
 
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
   outline: none;
-  border-color: #7c9082;
+  border-color: var(--salvia-oscuro);
+  background-color: var(--blanco);
 }
 
 .boton-enviar {
   width: 100%;
-  font-size: 1rem;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
-/* Mensajes de estado del formulario RSVP */
 .rsvp-estado {
   margin-top: 16px;
-  padding: 12px 16px;
-  border-radius: 8px;
   font-size: 0.92rem;
-  font-weight: 500;
   text-align: center;
-  display: none;
+  min-height: 22px;
 }
 
 .rsvp-estado.exito {
-  display: block;
-  background-color: #eef2ef;
-  color: #2c3e35;
-  border: 1px solid #7c9082;
+  color: var(--exito);
+  font-weight: 500;
 }
 
 .rsvp-estado.error {
-  display: block;
-  background-color: #fdf2f2;
-  color: #8b2626;
-  border: 1px solid #e0b4b4;
+  color: var(--error);
+  font-weight: 500;
 }
 
-/* Pie de página */
-.pie {
-  background-color: #2c3e35;
-  color: #eae6df;
+/* ==========================================================================
+   5. Pie de página
+   ========================================================================== */
+.oina {
+  border-top: 1px solid var(--borde);
+  padding: 36px 0;
   text-align: center;
-  padding: 30px 20px;
-  font-size: 0.95rem;
+  background-color: var(--crema);
 }
 
-/* Adaptación a móviles */
-@media (max-width: 600px) {
-  .frase-barra {
-    font-size: 1rem;
-    padding: 0 4px;
-    transform: none;
+.oina-izenak {
+  font-family: var(--fuente-serif);
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.oina p:last-child {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   6. Adaptación móvil
+   ========================================================================== */
+@media (max-width: 780px) {
+  .menu-hamburguesa {
+    display: flex;
   }
 
-  .portada-contenido h1 {
-    font-size: 2.8rem;
+  .navegacion {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background-color: var(--crema);
+    border-bottom: 1px solid var(--borde);
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    gap: 20px;
+    display: none;
   }
 
+  .navegacion.irekita {
+    display: flex;
+  }
+
+  .nav-lista {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .egitarau-sare,
+  .kokapena-sare,
+  .info-sare,
   .campo-doble {
     grid-template-columns: 1fr;
-    gap: 0;
   }
 
   .formulario-boda {
-    padding: 22px;
+    padding: 26px 20px;
   }
-
-  .contador {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    width: 100% !important;
-  }
-
-  .caja-tiempo {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    padding: 10px 4px !important;
-  }
-
-  .caja-tiempo span {
-    font-size: 1.4rem !important;
-  }
-
-  .caja-tiempo small {
-    font-size: 0.65rem !important;
-    letter-spacing: 0 !important;
-  }
-}
-
-/* Estilo para los pequeños iconos del programa */
-.icono-programa {
-  width: 50px !important;
-  height: 50px !important;
-  object-fit: contain;
-  display: block;
-  margin: 15px auto;
-}
-
-.contador {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-/* Ajustar separación entre la cuenta atrás y Nuestra historia */
-.cuenta-atras-seccion {
-  padding-bottom: 24px;
-  margin-bottom: 0;
-}
-
-.cuenta-atras-seccion + .seccion {
-  padding-top: 24px;
-  margin-top: 0;
-}
-
-.caja-tiempo {
-  background: #f8f6f2;
-  border: 1px solid #eae6df;
-  border-radius: 12px;
-  padding: 20px 25px;
-  min-width: 110px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-}
-
-.caja-tiempo span {
-  display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: #7c9082;
-  line-height: 1;
-}
-
-.caja-tiempo small {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #666666;
-}
-
-/* Animación suave al hacer scroll */
-.revelar-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.revelar-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Respetar preferencias de movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-  .revelar-scroll {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Selector de idioma en el menú */
-.selector-idioma {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-idioma {
-  background: transparent;
-  border: 1px solid #d8d3c8;
-  border-radius: 20px;
-  padding: 4px 10px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  color: #2c3e35;
-  transition: all 0.25s ease;
-}
-
-.btn-idioma.activo,
-.btn-idioma:hover {
-  background-color: #7c9082;
-  color: #ffffff;
-  border-color: #7c9082;
 }
