@@ -5,6 +5,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this t
 /* 
     Created on : 19 nov 2026, 17:45:57
     Author     : gorkamartin
+    Estilo     : Azul marino, azul acero y blanco roto con Reenie Beanie
 */
 
 /* Estilos generales */
@@ -20,15 +21,16 @@ html {
 
 body {
   font-family: 'Montserrat', sans-serif;
-  color: #3a3a3a;
-  background-color: #ffffff;
+  color: #1c2d4a;
+  background-color: #fbfaf7;
   line-height: 1.6;
 }
 
 h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
-  color: #2c3e35;
+  font-family: 'Reenie Beanie', cursive;
+  font-weight: 500;
+  color: #15294b;
+  letter-spacing: 0.8px;
 }
 
 /* Barra de navegación plegable */
@@ -36,8 +38,8 @@ h1, h2, h3 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-bottom: 1px solid #eae6df;
+  background-color: rgba(251, 250, 247, 0.96);
+  border-bottom: 1px solid #d9e1ea;
   padding: 12px 20px;
   display: flex;
   justify-content: space-between;
@@ -62,13 +64,13 @@ h1, h2, h3 {
   display: block;
   width: 24px;
   height: 2px;
-  background-color: #2c3e35;
+  background-color: #15294b;
   border-radius: 2px;
   transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.2s ease;
 }
 
 .btn-hamburguesa:hover span {
-  background-color: #7c9082;
+  background-color: #6884a6;
 }
 
 /* Animación a "X" cuando el menú está abierto */
@@ -86,11 +88,10 @@ h1, h2, h3 {
 
 /* Frase central en la barra de navegación */
 .frase-barra {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #2c3e35;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #15294b;
   text-decoration: none;
   text-align: center;
   margin: 0 auto; /* Centra la frase en el hueco disponible */
@@ -103,7 +104,7 @@ h1, h2, h3 {
 }
 
 .frase-barra:hover {
-  color: #7c9082;
+  color: #6884a6;
 }
 
 /* Panel desplegable cerrado por defecto */
@@ -112,7 +113,7 @@ h1, h2, h3 {
   top: 100%;
   left: 0;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: rgba(251, 250, 247, 0.98);
   border-bottom: 1px solid transparent;
   display: flex;
   flex-direction: column;
@@ -121,45 +122,45 @@ h1, h2, h3 {
   max-height: 0;
   overflow: hidden;
   padding: 0 20px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(21, 41, 75, 0.08);
   transition: max-height 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
 }
 
 .menu-desplegable.abierto {
   max-height: 450px;
   padding: 24px 20px;
-  border-bottom-color: #eae6df;
+  border-bottom-color: #d9e1ea;
 }
 
 .menu-desplegable a {
   text-decoration: none;
-  color: #3a3a3a;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
+  color: #1c2d4a;
+  font-size: 0.88rem;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   transition: color 0.2s;
 }
 
 .menu-desplegable a:hover {
-  color: #7c9082;
+  color: #6884a6;
 }
 
 .menu-desplegable .btn-nav {
-  background-color: #7c9082;
+  background-color: #15294b;
   color: #ffffff;
-  padding: 8px 18px;
-  border-radius: 20px;
+  padding: 9px 20px;
+  border-radius: 22px;
 }
 
 .menu-desplegable .btn-nav:hover {
-  background-color: #637568;
+  background-color: #6884a6;
   color: #ffffff;
 }
 
 /* Portada */
 .portada {
   min-height: 85vh;
-  background: linear-gradient(rgba(30, 40, 35, 0.45), rgba(30, 40, 35, 0.45)),
+  background: linear-gradient(rgba(21, 41, 75, 0.48), rgba(21, 41, 75, 0.52)),
               url('https://cdn.pixabay.com/photo/2016/11/21/16/08/couple-1846170_1280.jpg') center/cover no-repeat;
   display: flex;
   align-items: center;
@@ -171,14 +172,15 @@ h1, h2, h3 {
 
 .portada-contenido .subtitulo {
   letter-spacing: 4px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   margin-bottom: 10px;
 }
 
 .portada-contenido h1 {
-  font-size: 4.2rem;
+  font-size: 5.4rem;
+  line-height: 1;
   color: #ffffff;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .portada-contenido .fecha {
@@ -190,20 +192,20 @@ h1, h2, h3 {
 /* Botones */
 .boton {
   display: inline-block;
-  background-color: #7c9082;
+  background-color: #15294b;
   color: #ffffff;
   text-decoration: none;
   padding: 14px 30px;
   border-radius: 30px;
-  font-size: 0.95rem;
-  letter-spacing: 1px;
+  font-size: 0.9rem;
+  letter-spacing: 1.2px;
   border: none;
   cursor: pointer;
   transition: background-color 0.25s;
 }
 
 .boton:hover {
-  background-color: #637568;
+  background-color: #6884a6;
 }
 
 .boton:disabled {
@@ -221,19 +223,21 @@ h1, h2, h3 {
 
 .fondo-suave {
   max-width: 100%;
-  background-color: #f8f6f2;
+  background-color: #eef2f6;
 }
 
-.seccion h2 {
-  font-size: 2.6rem;
+.seccion h2,
+.cuenta-atras-seccion h1 {
+  font-size: 3.6rem;
+  line-height: 1.05;
   margin-bottom: 16px;
 }
 
 .texto-intro {
   max-width: 680px;
   margin: 0 auto 45px auto;
-  color: #666666;
-  font-size: 1.05rem;
+  color: #4f607a;
+  font-size: 1.02rem;
 }
 
 /* Galería de fotos */
@@ -247,7 +251,8 @@ h1, h2, h3 {
   background: #ffffff;
   padding: 12px;
   border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border: 1px solid #dce4ed;
+  box-shadow: 0 4px 15px rgba(21, 41, 75, 0.06);
 }
 
 .galeria img {
@@ -260,10 +265,10 @@ h1, h2, h3 {
 
 .galeria figcaption {
   margin-top: 12px;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.2rem;
-  color: #555555;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: #15294b;
 }
 
 /* Tarjetas del programa */
@@ -279,35 +284,38 @@ h1, h2, h3 {
   background: #ffffff;
   padding: 30px 20px;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #dce4ed;
+  box-shadow: 0 4px 15px rgba(21, 41, 75, 0.05);
 }
 
 .tarjeta .hora {
   display: inline-block;
-  background-color: #eef2ef;
-  color: #556b5d;
+  background-color: #6884a6;
+  color: #ffffff;
   font-weight: 600;
   padding: 5px 14px;
   border-radius: 20px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 12px;
 }
 
 .tarjeta h3 {
-  font-size: 1.6rem;
+  font-size: 2.35rem;
+  line-height: 1.05;
   margin-bottom: 8px;
 }
 
 .tarjeta p {
   font-size: 0.92rem;
-  color: #666666;
+  color: #4f607a;
 }
 
 /* Mapa */
 .mapa-contenedor {
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #dce4ed;
+  box-shadow: 0 4px 15px rgba(21, 41, 75, 0.08);
 }
 
 .mapa-contenedor iframe {
@@ -322,13 +330,15 @@ h1, h2, h3 {
   background: #ffffff;
   padding: 35px;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #dce4ed;
+  box-shadow: 0 4px 20px rgba(21, 41, 75, 0.07);
   text-align: left;
 }
 
 .nota-individual {
-  background-color: #eef2ef;
-  color: #2c3e35;
+  background-color: #eef2f6;
+  color: #15294b;
+  border-left: 4px solid #6884a6;
   padding: 10px 14px;
   border-radius: 8px;
   font-size: 0.88rem;
@@ -350,9 +360,9 @@ h1, h2, h3 {
 .campo label {
   display: block;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 6px;
-  color: #2c3e35;
+  color: #15294b;
 }
 
 .campo input,
@@ -360,23 +370,25 @@ h1, h2, h3 {
 .campo textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #d8d3c8;
+  border: 1px solid #c9d4e0;
   border-radius: 8px;
+  background-color: #fbfaf7;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.95rem;
-  color: #333333;
+  color: #1c2d4a;
 }
 
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
   outline: none;
-  border-color: #7c9082;
+  background-color: #ffffff;
+  border-color: #15294b;
 }
 
 .boton-enviar {
   width: 100%;
-  font-size: 1rem;
+  font-size: 0.95rem;
   margin-top: 10px;
 }
 
@@ -388,7 +400,7 @@ h1, h2, h3 {
 }
 
 .rsvp-estado.exito {
-  color: #3f6b4e;
+  color: #1f5c3b;
   font-weight: 600;
 }
 
@@ -399,8 +411,8 @@ h1, h2, h3 {
 
 /* Pie de página */
 .pie {
-  background-color: #2c3e35;
-  color: #eae6df;
+  background-color: #15294b;
+  color: #eef2f6;
   text-align: center;
   padding: 30px 20px;
   font-size: 0.95rem;
@@ -409,12 +421,17 @@ h1, h2, h3 {
 /* Adaptación a móviles */
 @media (max-width: 600px) {
   .frase-barra {
-    font-size: 1rem;
+    font-size: 1.5rem;
     padding: 0 4px;
   }
 
   .portada-contenido h1 {
-    font-size: 2.8rem;
+    font-size: 4rem;
+  }
+
+  .seccion h2,
+  .cuenta-atras-seccion h1 {
+    font-size: 2.9rem;
   }
 
   .campo-doble {
@@ -442,7 +459,7 @@ h1, h2, h3 {
   }
 
   .caja-tiempo span {
-    font-size: 1.4rem !important;
+    font-size: 2.1rem !important;
   }
 
   .caja-tiempo small {
@@ -479,21 +496,21 @@ h1, h2, h3 {
 }
 
 .caja-tiempo {
-  background: #f8f6f2;
-  border: 1px solid #eae6df;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
   border-radius: 12px;
   padding: 20px 25px;
   min-width: 110px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 15px rgba(21, 41, 75, 0.05);
 }
 
 .caja-tiempo span {
   display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: #7c9082;
-  line-height: 1;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 3.4rem;
+  font-weight: 500;
+  color: #15294b;
+  line-height: 0.95;
 }
 
 .caja-tiempo small {
@@ -502,7 +519,7 @@ h1, h2, h3 {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #666666;
+  color: #6884a6;
 }
 
 /* Animación suave al hacer scroll */
@@ -535,20 +552,20 @@ h1, h2, h3 {
 
 .btn-idioma {
   background: transparent;
-  border: 1px solid #d8d3c8;
+  border: 1px solid #c9d4e0;
   border-radius: 20px;
   padding: 4px 10px;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  color: #2c3e35;
+  color: #15294b;
   transition: all 0.25s ease;
 }
 
 .btn-idioma.activo,
 .btn-idioma:hover {
-  background-color: #7c9082;
+  background-color: #15294b;
   color: #ffffff;
-  border-color: #7c9082;
+  border-color: #15294b;
 }
