@@ -169,6 +169,12 @@ h1, h2, h3 {
   color: #ffffff;
   padding: 40px 20px;
 }
+.portada-contenido {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
 
 .portada-contenido .subtitulo {
   letter-spacing: 4px;
@@ -176,11 +182,11 @@ h1, h2, h3 {
   margin-bottom: 10px;
 }
 
-.portada-contenido {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
+.portada-contenido h1 {
+  font-size: 5.4rem;
+  line-height: 1;
+  color: #ffffff;
+  margin-bottom: 14px;
 }
 
 .portada-contenido .fecha {
