@@ -88,21 +88,26 @@ h1, h2, h3 {
 
 /* Frase central en la barra de navegación */
 .frase-barra {
-  font-family: 'Montserrat', sans-serif
-  font-size: 1.8rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
   font-weight: 500;
   color: #15294b;
   text-decoration: none;
   text-align: center;
-  margin: 0 auto; /* Centra la frase en el hueco disponible */
-  padding: 0 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transform: translateX(20px);
+  margin: 0 auto;
+  padding: 0 6px;
+  line-height: 1.2;
+  white-space: normal;
   transition: color 0.2s ease;
 }
 
+@media (max-width: 600px) {
+  .frase-barra {
+    font-size: 0.85rem;
+    padding: 0 4px;
+    transform: none;
+  }
+}
 .frase-barra:hover {
   color: #6884a6;
 }
