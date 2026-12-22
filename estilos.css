@@ -33,7 +33,7 @@ h1, h2, h3 {
   letter-spacing: 0.8px;
 }
 
-/* Barra de navegación plegable */
+/* Barra de navegaciÃ³n plegable */
 .menu {
   position: sticky;
   top: 0;
@@ -41,14 +41,15 @@ h1, h2, h3 {
   background-color: rgba(251, 250, 247, 0.96);
   border-bottom: 1px solid #d9e1ea;
   padding: 12px 20px;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 10px;
 }
 
-/* Botón hamburguesa (tres rayas) */
+/* BotÃ³n hamburguesa (tres rayas) */
 .btn-hamburguesa {
+  justify-self: start;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -73,7 +74,7 @@ h1, h2, h3 {
   background-color: #6884a6;
 }
 
-/* Animación a "X" cuando el menú está abierto */
+/* AnimaciÃ³n a "X" cuando el menÃº estÃ¡ abierto */
 .btn-hamburguesa.abierto span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -86,7 +87,7 @@ h1, h2, h3 {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Frase central en la barra de navegación */
+/* Frase central en la barra de navegaciÃ³n */
 .frase-barra {
   font-family: 'Montserrat', sans-serif;
   font-size: 1rem;
@@ -94,7 +95,6 @@ h1, h2, h3 {
   color: #15294b;
   text-decoration: none;
   text-align: center;
-  margin: 0 auto;
   padding: 0 6px;
   white-space: nowrap;
   transition: color 0.2s ease;
@@ -274,7 +274,7 @@ h1, h2, h3 {
   font-size: 1.02rem;
 }
 
-/* Galería de fotos */
+/* GalerÃ­a de fotos */
 .galeria {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -450,7 +450,7 @@ h1, h2, h3 {
   text-align: center;
 }
 
-/* Mini-ventana (modal) de la invitación en PDF */
+/* Mini-ventana (modal) de la invitaciÃ³n en PDF */
 .modal-invitacion {
   position: fixed;
   inset: 0;
@@ -509,7 +509,7 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
-/* Pie de página */
+/* Pie de pÃ¡gina */
 .pie {
   background-color: #15294b;
   color: #eef2f6;
@@ -518,14 +518,18 @@ h1, h2, h3 {
   font-size: 0.95rem;
 }
 
-/* Adaptación a móviles */
+/* AdaptaciÃ³n a mÃ³viles */
 @media (max-width: 600px) {
-  .frase-barra {
-    font-size: 0.78rem;
-    padding: 0 4px;
-    transform: none;
+  .menu {
+    padding: 12px 12px;
+    gap: 6px;
   }
 
+  .frase-barra {
+    font-size: 0.78rem;
+    padding: 0 2px;
+    transform: none;
+  }
 
   .portada-contenido h1 {
     font-size: 4rem;
@@ -570,7 +574,7 @@ h1, h2, h3 {
   }
 }
 
-/* Estilo para los pequeños iconos del programa */
+/* Estilo para los pequeÃ±os iconos del programa */
 .icono-programa {
   width: 50px !important;
   height: 50px !important;
@@ -586,7 +590,7 @@ h1, h2, h3 {
   flex-wrap: wrap;
 }
 
-/* Ajustar separación entre la cuenta atrás y Nuestra historia */
+/* Ajustar separaciÃ³n entre la cuenta atrÃ¡s y Nuestra historia */
 .cuenta-atras-seccion {
   padding-bottom: 24px;
   margin-bottom: 0;
@@ -624,7 +628,7 @@ h1, h2, h3 {
   color: #6884a6;
 }
 
-/* Animación suave al hacer scroll */
+/* AnimaciÃ³n suave al hacer scroll */
 .revelar-scroll {
   opacity: 0;
   transform: translateY(24px);
@@ -645,8 +649,9 @@ h1, h2, h3 {
   }
 }
 
-/* Selector de idioma en el menú */
+/* Selector de idioma en el menÃº */
 .selector-idioma {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 6px;
