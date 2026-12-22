@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="titulo_pagina">Gure Ezkontza - Gorka &amp; Ainara</title>
-  <!-- Tipografías: Reenie Beanie + Montserrat -->
+  <!-- Tipografías: Reenie Beanie + Montserrat + Rouge Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.google.com/specimen/Rouge+Script?preview.script=Latn&preview.lang=es_Latn&specimen.preview.text=Ainara+%26+Gorka&preview.text=Ainara%20%26%20Gorka" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Reenie+Beanie&family=Rouge+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=4">
   <!-- Favicon con iniciales G & A en azul marino -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315294b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia, serif' font-size='22' font-weight='bold'%3EG %26amp; A%3C/text%3E%3C/svg%3E">
 </head>
@@ -39,6 +39,7 @@
       <a href="#programa" data-i18n="nav_programa">Egitaraua</a>
       <a href="#ubicacion" data-i18n="nav_ubicacion">Nola iritsi</a>
       <a href="#album" data-i18n="nav_album">Argazki albuma</a>
+      <button type="button" class="enlace-menu-modal" id="btn-abrir-invitacion" data-i18n="nav_invitacion">Gonbidapena</button>
       <a href="#confirmar" class="btn-nav" data-i18n="nav_confirmar">Asistentzia baieztatu</a>
     </div>
   </nav>
@@ -48,7 +49,7 @@
     <div class="portada-contenido">
       <p class="subtitulo" data-i18n="portada_sub">EZKONTZEN GARA!</p>
       <h1>Gorka &amp; Ainara</h1>
-      <p class="fecha" data-i18n="portada_fecha">2027·8·28a</p>
+      <p class="fecha" data-i18n="portada_fecha">27·8·28</p>
       <a href="#confirmar" class="boton" data-i18n="portada_btn">Asistentzia baieztatu</a>
     </div>
   </header>
@@ -220,9 +221,31 @@
 
         <button type="submit" class="boton boton-enviar" id="btn-enviar-rsvp" data-i18n="btn_enviar">Baieztapena bidali</button>
         <p id="rsvp-estado" class="rsvp-estado" aria-live="polite"></p>
+        <p class="nota-obligatorios" data-i18n="nota_obligatorios">
+          * Izartxoa duten eremuak derrigorrezkoak dira; gainerakoak aukerakoak dira.
+        </p>
       </form>
     </section>
   </main>
+
+  <!-- Mini-ventana de la invitación en PDF -->
+  <div class="modal-invitacion" id="modal-invitacion" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-invitacion">
+    <div class="modal-invitacion-caja">
+      <button type="button" class="modal-cerrar" id="btn-cerrar-invitacion" aria-label="Itxi / Cerrar">&times;</button>
+      <h3 id="titulo-modal-invitacion" data-i18n="modal_inv_titulo">Paperezko gonbidapena</h3>
+      <p data-i18n="modal_inv_texto">
+        Gonbidatu batzuei paperean emango diegu; hemen ikusi edo PDFan deskargatu dezakezu.
+      </p>
+      <div class="modal-invitacion-acciones">
+        <a href="documentos/invitacion-gorka-ainara.pdf" target="_blank" rel="noopener" class="boton" data-i18n="inv_ver">
+          PDFa ikusi
+        </a>
+        <a href="documentos/invitacion-gorka-ainara.pdf" download="Gonbidapena-Gorka-Ainara.pdf" class="boton boton-secundario" data-i18n="inv_descargar">
+          PDFa deskargatu
+        </a>
+      </div>
+    </div>
+  </div>
 
   <footer class="pie">
     <p data-i18n="pie_texto">Maitasun handiz, <strong>Gorka &amp; Ainara</strong> · 2027</p>
@@ -267,6 +290,7 @@
         nav_programa: "Egitaraua",
         nav_ubicacion: "Nola iritsi",
         nav_album: "Argazki albuma",
+        nav_invitacion: "Gonbidapena",
         nav_confirmar: "Asistentzia baieztatu",
         portada_sub: "EZKONTZEN GARA!",
         portada_fecha: "27·8·28",
@@ -297,6 +321,10 @@
         album_titulo: "Egun handiko zuen argazkiak",
         album_intro: "Ezkontza zuen begietatik ikusi nahi dugu. Igo egunean zehar egiten dituzuen argazki eta bideo guztiak gure album partekatura, oroitzapen guztiak elkarrekin izateko.",
         album_btn: "Argazkiak albumera igo",
+        modal_inv_titulo: "Paperezko gonbidapena",
+        modal_inv_texto: "Gonbidatu batzuei paperean emango diegu; hemen ikusi edo PDFan deskargatu dezakezu.",
+        inv_ver: "PDFa ikusi",
+        inv_descargar: "PDFa deskargatu",
         rsvp_titulo: "Baieztatu Zure Asistentzia",
         rsvp_intro: "Mesedez, bete galdetegia maiatzaren 1a baino lehen, dena antolatzen laguntzeko.",
         nota_individual: "Mesedez, gonbidatu bakoitzak bere inprimakia bete dezala.",
@@ -304,6 +332,7 @@
         lbl_email: "Posta elektronikoa",
         lbl_telefono: "Telefonoa *",
         lbl_asistencia: "Gurekin etorriko zara? *",
+        opt_placeholder: "Aukeratu...",
         opt_si: "Bai, han egongo naiz!",
         opt_fiesta: "Bai, kafera eta barra librera bakarrik",
         opt_no: "Sentitzen dut, ezingo dut joan",
@@ -314,6 +343,7 @@
         lbl_alergias: "Alergiak, intolerantziak edo menu berezia",
         lbl_cancion: "Zein abesti ezin da faltatu festan?",
         btn_enviar: "Baieztapena bidali",
+        nota_obligatorios: "* Izartxoa duten eremuak derrigorrezkoak dira; gainerakoak aukerakoak dira.",
         rsvp_enviando: "Bidaltzen...",
         rsvp_exito: "Eskerrik asko! Zure baieztapena behar bezala gorde da.",
         rsvp_error: "Errorea gertatu da bidaltzean. Saiatu berriro mesedez.",
@@ -329,6 +359,7 @@
         nav_programa: "Programa",
         nav_ubicacion: "Cómo llegar",
         nav_album: "Álbum colaborativo",
+        nav_invitacion: "Invitación",
         nav_confirmar: "Confirmar asistencia",
         portada_sub: "¡NOS CASAMOS!",
         portada_fecha: "28·8·27",
@@ -359,6 +390,10 @@
         album_titulo: "Vuestras fotos del gran día",
         album_intro: "Queremos ver la boda a través de vuestros ojos. Subid todas las fotos y vídeos que hagáis durante el día a nuestro álbum compartido para tener todos los recuerdos juntos.",
         album_btn: "Subir fotos al álbum",
+        modal_inv_titulo: "Invitación en papel",
+        modal_inv_texto: "A algunos invitados se la entregaremos en papel; aquí puedes verla o descargarla en PDF.",
+        inv_ver: "Ver PDF",
+        inv_descargar: "Descargar PDF",
         rsvp_titulo: "Confirma tu Asistencia",
         rsvp_intro: "Por favor, rellena el formulario antes del 1 de Mayo para ayudarnos a organizarlo todo.",
         nota_individual: "Por favor, que cada invitado/a rellene su propio formulario.",
@@ -366,6 +401,7 @@
         lbl_email: "Correo electrónico",
         lbl_telefono: "Teléfono *",
         lbl_asistencia: "¿Nos acompañarás? *",
+        opt_placeholder: "Selecciona...",
         opt_si: "¡Sí, allí estaré!",
         opt_fiesta: "Sí, solo al café y barra libre",
         opt_no: "Lo siento, no podré asistir",
@@ -376,6 +412,7 @@
         lbl_alergias: "Alergias, intolerancias o menú especial",
         lbl_cancion: "¿Qué canción no puede faltar en la fiesta?",
         btn_enviar: "Enviar confirmación",
+        nota_obligatorios: "* Los campos con asterisco son obligatorios; los demás son opcionales.",
         rsvp_enviando: "Enviando...",
         rsvp_exito: "¡Gracias! Tu confirmación se ha guardado correctamente.",
         rsvp_error: "Ha ocurrido un error al enviar. Inténtalo de nuevo, por favor.",
@@ -522,6 +559,43 @@
         } finally {
           btnEnviarRsvp.disabled = false;
           btnEnviarRsvp.textContent = t.btn_enviar;
+        }
+      });
+    }
+  </script>
+
+  <!-- 6. Control de la mini-ventana (modal) de la invitación PDF -->
+  <script>
+    const btnAbrirInvitacion = document.getElementById("btn-abrir-invitacion");
+    const modalInvitacion = document.getElementById("modal-invitacion");
+    const btnCerrarInvitacion = document.getElementById("btn-cerrar-invitacion");
+
+    function cerrarModalInvitacion() {
+      modalInvitacion.classList.remove("abierto");
+      modalInvitacion.setAttribute("aria-hidden", "true");
+    }
+
+    if (btnAbrirInvitacion && modalInvitacion && btnCerrarInvitacion) {
+      btnAbrirInvitacion.addEventListener("click", (e) => {
+        e.stopPropagation();
+        listaEnlaces.classList.remove("abierto");
+        btnMenu.classList.remove("abierto");
+        btnMenu.setAttribute("aria-expanded", "false");
+        modalInvitacion.classList.add("abierto");
+        modalInvitacion.setAttribute("aria-hidden", "false");
+      });
+
+      btnCerrarInvitacion.addEventListener("click", cerrarModalInvitacion);
+
+      modalInvitacion.addEventListener("click", (e) => {
+        if (e.target === modalInvitacion) {
+          cerrarModalInvitacion();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalInvitacion.classList.contains("abierto")) {
+          cerrarModalInvitacion();
         }
       });
     }
