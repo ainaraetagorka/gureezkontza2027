@@ -145,6 +145,23 @@ h1, h2, h3 {
   color: #6884a6;
 }
 
+.enlace-menu-modal {
+  background: transparent;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+  color: #1c2d4a;
+  font-size: 0.88rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.enlace-menu-modal:hover {
+  color: #6884a6;
+}
+
 .menu-desplegable .btn-nav {
   background-color: #15294b;
   color: #ffffff;
@@ -169,6 +186,7 @@ h1, h2, h3 {
   color: #ffffff;
   padding: 40px 20px;
 }
+
 .portada-contenido {
   width: 100%;
   max-width: 900px;
@@ -179,10 +197,12 @@ h1, h2, h3 {
 .portada-contenido .subtitulo {
   letter-spacing: 4px;
   font-size: 0.92rem;
+  color: #ffffff;
   margin-bottom: 10px;
 }
 
 .portada-contenido h1 {
+  font-family: 'Reenie Beanie', cursive;
   font-size: 5.4rem;
   line-height: 1;
   color: #ffffff;
@@ -191,9 +211,10 @@ h1, h2, h3 {
 
 .portada-contenido .fecha {
   font-family: 'Reenie Beanie', cursive;
-  font-size: 1.2rem;
-  font-weight: 300;
-  letter-spacing: 0.5px;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #ffffff;
   margin: 0 auto 30px auto;
   text-align: center;
 }
@@ -220,6 +241,14 @@ h1, h2, h3 {
 .boton:disabled {
   opacity: 0.65;
   cursor: not-allowed;
+}
+
+.boton-secundario {
+  background-color: #6884a6;
+}
+
+.boton-secundario:hover {
+  background-color: #15294b;
 }
 
 /* Secciones */
@@ -416,6 +445,72 @@ h1, h2, h3 {
 .rsvp-estado.error {
   color: #9e3b3b;
   font-weight: 600;
+}
+
+.nota-obligatorios {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #6884a6;
+  text-align: center;
+}
+
+/* Mini-ventana (modal) de la invitación en PDF */
+.modal-invitacion {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(21, 41, 75, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-invitacion.abierto {
+  display: flex;
+}
+
+.modal-invitacion-caja {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: #fbfaf7;
+  border: 1px solid #dce4ed;
+  border-radius: 14px;
+  padding: 32px 24px 26px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(21, 41, 75, 0.22);
+}
+
+.modal-invitacion-caja h3 {
+  font-size: 2.8rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.modal-invitacion-caja p {
+  font-size: 0.94rem;
+  color: #4f607a;
+  margin-bottom: 22px;
+}
+
+.modal-invitacion-acciones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #15294b;
+  cursor: pointer;
 }
 
 /* Pie de página */
